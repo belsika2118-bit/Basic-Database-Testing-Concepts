@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StudentDB - Database Testing</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2457a6;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #2457a6;
+            color: white;
+        }
+
+        .success {
+            color: green;
+            background: #e5f5e9;
+            padding: 12px;
+        }
+
+        .error {
+            color: red;
+            background: #ffeaea;
+            padding: 12px;
+           }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>StudentDB – Course Registration System</h1>
+
+    {% if message %}
+        <p class="{{ message_type }}">{{ message }}</p>
+    {% endif %}
+
+    <!-- Student Registration -->
+
+    <div class="card">
+
+        <h2>Student Registration</h2>
+
+        <form method="POST">
+
+            <input type="hidden"
+                   name="action"
+                   value="register">
+
+            <input type="text"
+                   name="name"
+                   placeholder="Student Name"
+                   required>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Email Address"
+                   required>
+
+            <button type="submit">
+                Register Student
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Student List -->
+
+    <div class="card">
+
+        <h2>Students Table</h2>
+
+        <table>
+
+            <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Email</th>
+            </tr>
+
+            {% for student in students %}
+
+            <tr>
+                <td>{{ student.student_id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.email }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <!-- Course List -->
+
+    <div class="card">
+
+        <h2>Courses Table</h2>
+
+        <table>
+
+            <tr>
+                <th>Course ID</th>
+                <th>Course Name</th>
+                <th>Fee</th>
+            </tr>
+
+            {% for course in courses %}
+
+            <tr>
+                <td>{{ course.course_id }}</td>
+                <td>{{ course.course_name }}</td>
+                <td>Rs. {{ course.fee }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <!-- Enrollment -->
+
+    <div class="card">
+
+        <h2>Course Enrollment</h2>
+
+        <form method="POST">
+
+            <input type="hidden"
+                   name="action"
+                   value="enroll">
+
+            <label>Select Student</label>
+
+            <select name="student_id" required>
+
+                <option value="">Select Student</option>
+
+                {% for student in students %}
+
+                <option value="{{ student.student_id }}">
+                    {{ student.name }} - {{ student.email }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <label>Select Course</label>
+
+            <select name="course_id" required>
+
+                <option value="">Select Course</option>
+
+                {% for course in courses %}
+
+                <option value="{{ course.course_id }}">
+                    {{ course.course_name }} - Rs.{{ course.fee }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">
+                Enroll Student
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Enrollment Records -->
+
+    <div class="card">
+
+        <h2>Enrollment Records</h2>
+
+        <table>
+
+            <tr>
+                <th>Enrollment ID</th>
+                <th>Student Name</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Fee</th>
+                <th>Date</th>
+            </tr>
+
+            {% for enrollment in enrollments %}
+
+            <tr>
+                <td>{{ enrollment.enrollment_id }}</td>
+                <td>{{ enrollment.name }}</td>
+                <td>{{ enrollment.email }}</td>
+                <td>{{ enrollment.course_name }}</td>
+                <td>Rs. {{ enrollment.fee }}</td>
+                <td>{{ enrollment.enrollment_date }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
